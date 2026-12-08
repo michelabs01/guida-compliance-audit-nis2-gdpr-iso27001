@@ -1,47 +1,70 @@
-# 📋 Scheda 02: Come Eseguire un Audit in Azienda Step-by-Step
+# 📋 Scheda 02: Come Eseguire un Audit in Azienda Step-by-Step (Guida Pratica)
 
-> Che si tratti di un **Audit Interno** (condotto dal team Compliance/Internal Audit aziendale), di un **Audit di Seconda Parte** (eseguito da un cliente importante per verificare la Supply Chain NIS2) o di un **Audit di Certificazione ISO 27001**, il processo segue sempre **5 fasi precise**.
+> Molti immaginano l'Audit come una semplice "spunta su un foglio Excel". In realtà, in una media o grande azienda italiana, un Audit ben fatto è un processo investigativo strutturato che mette alla prova se ciò che è scritto nelle **Policy aziendali** corrisponde davvero a ciò che accade ogni giorno nei **sistemi IT e nel SOC**.
 
 ---
 
-## Flusso Operativo di un Audit Aziendale
+## Flusso Operativo Completo di un Audit Aziendale
 
 ```mermaid
 flowchart LR
-    F1["1. Piano di Audit\n& Scope"] --> F2["2. Review Documentale\n(Policy, SoA, Registri)"]
-    F2 --> F3["3. Verifiche sul Campo\n(Interviste + Evidenze IT)"]
+    F1["1. Piano di Audit\n& Scope"] --> F2["2. Review Documentale\n(Stage 1)"]
+    F2 --> F3["3. Verifiche sul Campo\n(Stage 2 / Sampling)"]
     F3 --> F4["4. Report di Audit\n(Conformità / NC)"]
     F4 --> F5["5. Piano CAPA &\nFollow-Up"]
 ```
 
 ---
 
-## Fase 1: Pianificazione e Definizione del Perimetro (*Audit Plan*)
-* **Cosa si fa:** il Lead Auditor definisce l'obiettivo (es. verifica conformità ISO 27001 + requisiti NIS2), il perimetro delle sedi/sistemi inclusi e invia con 2–3 settimane di anticipo il **Piano di Audit** con gli orari delle sessioni per ciascun reparto (**IT Operations, SOC, HR, Legal/DPO, Acquisti/Fornitori, Facility**).
-* **Consiglio pratico:** l'audit non è un "interrogatorio di polizia", ma una verifica oggettiva basata su **evidenze campionarie** (*sampling*).
+## 1. Le 5 Fasi Pratiche dell'Audit (Chi Fa Cosa)
 
-## Fase 2: Analisi Documentale (*Stage 1 / Desk Review*)
-* **Cosa si fa:** prima ancora di parlare con i tecnici, l'auditor legge i documenti di governo per verificare che esistano, siano approvati dalla Direzione e siano aggiornati almeno annualmente:
-  * Politica per la Sicurezza delle Informazioni e Politica Privacy.
-  * Metodologia di **Valutazione dei Rischi** e registro dei rischi aggiornato.
-  * **Statement of Applicability (SoA)** per ISO 27001 e **Registro dei Trattamenti (Art. 30)** per GDPR.
-  * Piano di **Incident Response** (con tempistiche 24h/72h ACN e Garante) e **Business Continuity / Disaster Recovery (BCP/DRP)**.
+1. **Pianificazione e Definizione del Perimetro (*Audit Plan*):**
+   * Il Lead Auditor definisce l'obiettivo (es. *Audit interno integrato ISO 27001 + NIS2*), i reparti coinvolti (**IT Operations, SOC, HR, Legal/DPO, Acquisti, Facility**) e invia il calendario dettagliato con 2–3 settimane di anticipo.
+2. **Analisi Documentale (*Stage 1 / Desk Review*):**
+   * L'auditor verifica l'esistenza, la data di approvazione e la coerenza dei documenti: *Politica di Sicurezza*, *Metodologia e Registro Rischi*, *SoA (Statement of Applicability)*, *Registro Trattamenti GDPR*, *Piano Incident Response* (con tempistiche 24h/72h ACN e Garante) e *BCP/DRP*.
+3. **Interviste e Verifiche Tecniche sul Campo (*Stage 2 / Fieldwork*):**
+   * È il cuore dell'audit. Seguendo il principio **"Show me, don't just tell me"** (*Mostrami, non limitarti a raccontarlo*), l'auditor chiede ai referenti tecnici di condividere lo schermo ed estrarre log, configurazioni e ticket davanti a lui.
+4. **Classificazione dei Risultati (*Audit Findings*):**
+   * Ogni verifica viene classificata come **Conformità (OK)**, **Osservazione / OFI** (spunto di miglioramento), **Non Conformità Minore** o **Non Conformità Maggiore**.
+5. **Piano di Azioni Correttive (*CAPA*) e Chiusura:**
+   * Per ogni Non Conformità viene aperto un piano di rientro con analisi della causa radice, azione correttiva, responsabile e scadenza verificata in fase di *Follow-Up*.
 
-## Fase 3: Interviste e Verifiche Tecniche sul Campo (*Stage 2 / Fieldwork*)
-* **La regola d'oro dell'Auditor (*"Show me, don't just tell me"*):** non basta che il responsabile IT dica *"Sì, abbiamo l'MFA attiva per tutti"*. L'auditor chiede di condividere lo schermo e **mostrare dal vivo** la console di Entra ID / Active Directory o i log.
-* **Campionamento (*Sampling*):** l'auditor prende ad esempio **5 dipendenti assunti nell'ultimo anno** e **5 dipendenti dimessi**, e verifica nei log HR e Active Directory che le utenze siano state create su richiesta formale e **disabilitate il giorno stesso della cessazione**.
+---
 
-## Fase 4: Classificazione dei Risultati (*Audit Findings*)
+## 2. Simulazione Reale: Dialogo tra Lead Auditor, IT Manager e SOC Analyst
 
-| Esito | Significato Operativo | Esempio Reale in Azienda |
+Ecco come si svolge realmente un'intervista tecnica durante un audit su **Gestione Accessi (IAM)** e **Monitoraggio Log**:
+
+* **Lead Auditor:** *"Nella vostra Policy di Sicurezza c'è scritto che gli account dei dipendenti dimessi vengono disabilitati entro 24 ore dalla cessazione. Possiamo verificare come funziona il flusso e prendere un campione?"*
+* **IT Manager:** *"Certamente. Quando HR chiude un contratto, apre automaticamente un ticket su ServiceNow verso il team IT. Le mostro la coda dei ticket chiusi nell'ultimo trimestre."*
+* **Lead Auditor:** *"Perfetto. Scegliamo a caso 3 nominativi da questo elenco HR: **Mario Rossi** (cessato il 15 maggio), **Laura Bianchi** (cessata il 3 giugno) e **Luca Verdi** (cessato il 20 luglio). Apriamo Active Directory / Entra ID e i log del SIEM per vedere l'orario esatto di disabilitazione e l'ultimo accesso effettuato."*
+* **SOC Analyst:** *(Condivide lo schermo del SIEM)* *"Ecco la query sui log di autenticazione per Mario Rossi: l'account è stato disabilitato alle 17:45 del 15 maggio (Event ID 4725), e non risultano tentativi di accesso VPN o Microsoft 365 successivi a quell'ora."*
+* **Lead Auditor:** *"Ottimo, evidenza oggettiva verificata: controllo conforme."*
+
+---
+
+## 3. Classificazione dei Risultati (*Audit Findings*)
+
+| Esito | Significato Operativo | Esempio Reale in una Media/Grande Azienda |
 | :--- | :--- | :--- |
-| **Conformità (OK)** | Il controllo è documentato, applicato e supportato da evidenze oggettive. | MFA attiva sul 100% degli accessi VPN/Cloud e verificata nei log. |
-| **Osservazione / OFI** | *Opportunity for Improvement*: il requisito è rispettato, ma il processo può essere migliorato per prevenire rischi futuri. | La procedura di gestione incidenti è valida, ma non cita ancora esplicitamente il portale ACN. |
-| **Non Conformità Minore (NC Minore)** | Singola svista isolata o mancanza formale che non compromette l'intero sistema di sicurezza. | Su 10 server campionati, 1 server di test aveva l'antivirus disallineato da 10 giorni. |
-| **Non Conformità Maggiore (NC Maggiore)** | Assenza totale di un controllo obbligatorio o falla sistemica che espone l'azienda a gravi rischi. | Nessun backup offline/immutabile dei database critici e nessun test di restore eseguito negli ultimi 2 anni. |
+| **Conformità (OK)** | Il controllo è documentato, applicato regolarmente e supportato da prove tecniche. | MFA attiva sul 100% degli accessi VPN e Cloud, verificata nei log di autenticazione. |
+| **Osservazione / OFI** | *Opportunity for Improvement*: il requisito è rispettato, ma c'è margine per renderlo più robusto. | Il piano Incident Response è completo, ma non include ancora il link diretto al nuovo portale ACN. |
+| **Non Conformità Minore (NC Minore)** | Singola svista isolata o carenza formale che non compromette l'intero sistema. | Su 15 laptop campionati, 1 portatile muletto di magazzino aveva l'agente EDR non aggiornato da 12 giorni. |
+| **Non Conformità Maggiore (NC Maggiore)** | Mancanza totale di un controllo critico o falla sistemica che espone l'azienda a gravi rischi. | Mancata revoca di 4 utenze VPN di consulenti esterni cessati da mesi, oppure assenza totale di test di ripristino dei backup. |
 
-## Fase 5: Azioni Correttive (CAPA) e Chiusura
-* Per ogni **Non Conformità**, l'azienda deve aprire una **CAPA (*Corrective and Preventive Action*)** indicando: **Analisi della Causa Radice** (perché è successo?), **Azione Correttiva** (cosa facciamo per risolverlo?), **Responsabile** e **Data di scadenza** (di solito 30–90 giorni). L'auditor chiude la NC solo dopo aver ricevuto l'evidenza tecnica dell'avvenuta risoluzione.
+---
+
+## 4. Esempio Reale: Scheda di Non Conformità (NC) & Piano CAPA
+
+Quando emerge una Non Conformità, il team Compliance/IT compila una scheda strutturata come questa per portarla a chiusura prima del *Follow-Up*:
+
+* **ID Rilievo:** `NC-MIN-2026-04` (Controllo ISO 27001 `A.8.13` / Requisito NIS2 Continuità Operativa)
+* **Descrizione dell'Evidenza Rilevata:** Durante la verifica dei backup del server gestionale ERP, si è riscontrato che i backup giornalieri vengono eseguiti correttamente su storage NAS, ma l'ultimo test documentato di ripristino (*Restore Test*) risale a 16 mesi fa (oltre la frequenza semestrale prevista dalla Policy interna).
+* **Analisi della Causa Radice (*Root Cause Analysis*):** Mancanza di un task ricorrente pianificato nel sistema di ticketing IT e assenza di una checklist standardizzata per verbalizzare il test di ripristino.
+* **Azione Correttiva Immediata (*Containment*):** Esecuzione immediata di un *Restore Test* del database ERP su una macchina virtuale isolata entro 10 giorni lavorativi, con verifica dell'integrità dei dati da parte del responsabile applicativo.
+* **Azione Preventiva (*CAPA*):** Creazione di un ticket ricorrente automatico ogni 6 mesi su ServiceNow assegnato al Team Infrastruttura, con allegato il modello di verbale da firmare a fine test.
+* **Responsabile & Scadenza:** IT Infrastructure Manager — Chiusura entro **30 giorni**.
+* **Stato Follow-Up Auditor:** **CHIUSA CON ESITO POSITIVO** (acquisito verbale del test eseguito il 18/10/2026 con screenshot di avvio VM ripristinata).
 
 ---
 
